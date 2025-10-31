@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medlynx Solutions - Modern Pharmacy Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2962FF',
+                        'primary-dark': '#4fc6c0',
+                        'primary-light': '#4fc6c0',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-in',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                        'shimmer': 'shimmer 2s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(41, 98, 255, 0.4)' },
+                            '50%': { boxShadow: '0 0 40px rgba(41, 98, 255, 0.8)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-1000px 0' },
+                            '100%': { backgroundPosition: '1000px 0' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4fc6c0, #4f46e5);
+            width: 0%;
+            z-index: 9999;
+            transition: width 0.1s ease;
+        }
+        
+        .gradient-text {
+          background: linear-gradient(135deg, #4fc6c0, #4fc6c0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(41, 98, 255, 0.2);
+        }
+        
+        .btn-ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-ripple::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-ripple:active::after {
+            width: 300px;
+            height: 300px;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-effect backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                  <img src="./img/med_logo.png " class="w-[20%]">
+                    <!-- <div class="w-10 h-10 bg-gradient-to-br from-primary to-primary-light rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">M</span>
+                    </div>
+                    <span class="font-bold text-xl gradient-text">Medlynx</span> -->
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-primary font-medium transition-colors border-b-2 border-transparent hover:border-primary">Home</a>
+                    <a href="#about" class="text-gray-700 hover:text-primary font-medium transition-colors border-b-2 border-transparent hover:border-primary">About</a>
+                    <a href="#mission" class="text-gray-700 hover:text-primary font-medium transition-colors border-b-2 border-transparent hover:border-primary">Mission</a>
+                    <a href="#features" class="text-gray-700 hover:text-primary font-medium transition-colors border-b-2 border-transparent hover:border-primary">Features</a>
+                    <a href="#team" class="text-gray-700 hover:text-primary font-medium transition-colors border-b-2 border-transparent hover:border-primary">Team</a>
+                </div>
+
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden bg-primary text-white p-2 rounded-lg" id="mobileMenuBtn">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-white via-white to-blue-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="space-y-6 animate-fade-in">
+                    <h1 class="text-5xl md:text-6xl font-bold leading-tight">
+                        <span class="gradient-text">Revolutionize</span> Your Pharmacy Experience
+                    </h1>
+                    <p class="text-xl text-gray-600 leading-relaxed">
+                        Medlynx brings innovation, efficiency, and patient care together on one powerful platform.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="btn-ripple bg-gradient-to-r from-primary to-primary-light text-white px-8 py-4 rounded-lg font-semibold hover:shadow-xl transform hover:scale-105 transition-all">
+                            Start Your Journey
+                        </button>
+                        <button class="px-8 py-4 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary hover:text-white transition-all">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Visual -->
+                <div class="relative h-96">
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary to-primary-light rounded-2xl opacity-10 blur-3xl animate-float"></div>
+                    <!-- <div class="relative bg-gradient-to-br from-primary to-primary-light rounded-2xl h-full flex items-center justify-center text-white text-6xl font-bold"> -->
+                       <img src="./img/banner1.jpg" >
+                    <!-- </div> -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 animate-slide-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">About Medlynx</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                   Medlynx Solutions Pvt. Ltd., headquartered in Palakkad, Kerala, is a technology-driven healthcare startup transforming India’s medicine dispensing and distribution ecosystem. Incorporated on 21 August 2020, Medlynx is recognized by Startup India and registered under MSME as a micro-enterprise.
+
+We build innovative digital platforms that connect chemists, distributors, manufacturers, hospitals, and consumers — ensuring a seamless, transparent, and efficient healthcare supply chain. Our flagship product, QuikPharma™, drives the digital transformation of the pharmaceutical industry.          </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="card-hover bg-white rounded-2xl p-8 border border-gray-100 shadow-md">
+                    <div class="w-14 h-14 bg-gradient-to-br from-primary to-primary-light rounded-xl flex items-center justify-center text-white text-2xl mb-6">
+                        🎯
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900">Our Mission</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Simplifying pharmaceutical operations and enhancing patient care through innovative technology solutions.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card-hover bg-white rounded-2xl p-8 border border-gray-100 shadow-md">
+                    <div class="w-14 h-14 bg-gradient-to-br from-primary to-primary-light rounded-xl flex items-center justify-center text-white text-2xl mb-6">
+                        ⭐
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900">Our Vision</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Building a future where healthcare is accessible, efficient, and patient-centered for everyone.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card-hover bg-white rounded-2xl p-8 border border-gray-100 shadow-md">
+                    <div class="w-14 h-14 bg-gradient-to-br from-primary to-primary-light rounded-xl flex items-center justify-center text-white text-2xl mb-6">
+                        🚀
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-900">Our Values</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Innovation, integrity, and excellence drive everything we do at Medlynx Solutions.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section id="mission" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="space-y-8">
+                    <div>
+                        <h2 class="text-4xl font-bold mb-4 gradient-text">Our Mission</h2>
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            At Medlynx, we're committed to revolutionizing pharmacy operations. We empower pharmacists and healthcare providers with intelligent tools that streamline workflows, improve patient outcomes, and drive business growth.
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">✓</div>
+                            <p class="text-gray-700">Enhanced efficiency and reduced operational costs</p>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">✓</div>
+                            <p class="text-gray-700">Improved patient safety and medication management</p>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">✓</div>
+                            <p class="text-gray-700">Data-driven insights for better decision making</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content -->
+                <div class="space-y-8">
+                    <div>
+                        <h2 class="text-4xl font-bold mb-4 gradient-text">Our Vision</h2>
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            We envision a world where technology enables seamless healthcare delivery. Every pharmacy, every healthcare provider, and every patient benefits from intelligent, integrated systems that prioritize care excellence and accessibility.
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-primary-light rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">⭐</div>
+                            <p class="text-gray-700">Universal healthcare access through technology</p>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-primary-light rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">⭐</div>
+                            <p class="text-gray-700">Innovation driving patient health outcomes</p>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-primary-light rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">⭐</div>
+                            <p class="text-gray-700">Building healthier communities globally</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QuikPharma Features Section -->
+    <section id="features" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 animate-slide-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">QuikPharma Platform</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Comprehensive solutions for modern pharmacy management
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="card-hover bg-gradient-to-br from-white to-blue-50 rounded-2xl p-8 border border-gray-100">
+                    <div class="text-5xl mb-4">📱</div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900">Smart Inventory</h3>
+                    <p class="text-gray-600">Real-time inventory tracking and automated stock management for optimal efficiency.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="card-hover bg-gradient-to-br from-white to-blue-50 rounded-2xl p-8 border border-gray-100">
+                    <div class="text-5xl mb-4">🔒</div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900">Secure Systems</h3>
+                    <p class="text-gray-600">HIPAA-compliant with advanced encryption for complete patient data protection.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="card-hover bg-gradient-to-br from-white to-blue-50 rounded-2xl p-8 border border-gray-100">
+                    <div class="text-5xl mb-4">📊</div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900">Analytics</h3>
+                    <p class="text-gray-600">Comprehensive reporting and insights for data-driven decision making.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="card-hover bg-gradient-to-br from-white to-blue-50 rounded-2xl p-8 border border-gray-100">
+                    <div class="text-5xl mb-4">🔄</div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900">Integration</h3>
+                    <p class="text-gray-600">Seamless integration with existing systems and third-party services.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="card-hover bg-gradient-to-br from-white to-blue-50 rounded-2xl p-8 border border-gray-100">
+                    <div class="text-5xl mb-4">👥</div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900">Team Collaboration</h3>
+                    <p class="text-gray-600">Built-in tools for seamless communication and workflow coordination.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="card-hover bg-gradient-to-br from-white to-blue-50 rounded-2xl p-8 border border-gray-100">
+                    <div class="text-5xl mb-4">🚀</div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900">24/7 Support</h3>
+                    <p class="text-gray-600">Round-the-clock customer support and technical assistance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Team Section -->
+    <section id="team" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 animate-slide-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Leadership Team</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Experienced professionals dedicated to transforming healthcare
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Team Member 1 -->
+                <div class="card-hover text-center">
+                    <div class="mb-6 relative h-48">
+                        <div class="bg-gradient-to-br from-primary to-primary-light rounded-2xl h-full flex items-center justify-center text-7xl animate-pulse-glow">
+                            👨‍💼
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">John Smith</h3>
+                    <p class="text-primary font-semibold mb-3">CEO & Founder</p>
+                    <p class="text-gray-600">20+ years in healthcare technology and innovation leadership.</p>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="card-hover text-center">
+                    <div class="mb-6 relative h-48">
+                        <div class="bg-gradient-to-br from-primary to-primary-light rounded-2xl h-full flex items-center justify-center text-7xl animate-pulse-glow">
+                            👩‍💼
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Sarah Johnson</h3>
+                    <p class="text-primary font-semibold mb-3">CTO</p>
+                    <p class="text-gray-600">Expert in cloud infrastructure and software development.</p>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="card-hover text-center">
+                    <div class="mb-6 relative h-48">
+                        <div class="bg-gradient-to-br from-primary to-primary-light rounded-2xl h-full flex items-center justify-center text-7xl animate-pulse-glow">
+                            👨‍⚕️
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Dr. Michael Chen</h3>
+                    <p class="text-primary font-semibold mb-3">Chief Medical Officer</p>
+                    <p class="text-gray-600">PharmD with extensive hospital and retail pharmacy experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-primary to-primary-light">
+        <div class="max-w-4xl mx-auto text-center space-y-8">
+            <h2 class="text-4xl md:text-5xl font-bold text-white">Ready to Transform Your Pharmacy?</h2>
+            <p class="text-xl text-blue-100">Join thousands of healthcare providers using Medlynx to improve patient care and efficiency.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="btn-ripple bg-white text-primary px-8 py-4 rounded-lg font-semibold hover:shadow-xl transform hover:scale-105 transition-all">
+                    Start Free Trial
+                </button>
+                <button class="px-8 py-4 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-primary transition-all">
+                    Schedule Demo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-10 mb-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <img src="./img/med_logo.png" class="w-[60%]">
+                    </div>
+                    <p class="text-gray-400">Transforming pharmacy operations with innovative technology solutions.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#about" class="hover:text-primary transition-colors">About</a></li>
+                        <li><a href="#mission" class="hover:text-primary transition-colors">Mission</a></li>
+                        <li><a href="#team" class="hover:text-primary transition-colors">Team</a></li>
+                    </ul>
+                </div>
+
+                <!-- Product -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#features" class="hover:text-primary transition-colors">Features</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Documentation</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Email: info@medlynx.com</li>
+                        <li>Phone: 1-800-MEDLYNX</li>
+                        <li>Address: 123 Health St, Medical City, MC 12345</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col sm:flex-row justify-between items-center">
+                <p class="text-gray-400">&copy; 2025 Medlynx Solutions. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 sm:mt-0 text-gray-400">
+                    <a href="#" class="hover:text-primary transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-primary transition-colors">Terms</a>
+                    <a href="#" class="hover:text-primary transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.getElementById('scrollProgress');
+            const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            scrollProgress.style.width = scrollPercent + '%';
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        mobileMenuBtn?.addEventListener('click', () => {
+            alert('Mobile menu - ready for custom implementation');
+        });
+
+        // Smooth scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-slide-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card-hover').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

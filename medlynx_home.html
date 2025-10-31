@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Medlynx - Revolutionizing Pharmacy</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2962FF",
+                        "secondary": "#00BFA6",
+                        "background-light": "#F5F7FA",
+                        "text-light": "#616161",
+                        "heading-light": "#0d171b",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+
+        @keyframes pulseIcon {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        .animate-pulse-icon {
+            animation: pulseIcon 1.5s infinite;
+        }
+
+        /* New animations */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        @keyframes typing {
+            from {
+                width: 0
+            }
+
+            to {
+                width: 100%
+            }
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                border-color: transparent
+            }
+
+            50% {
+                border-color: white
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+
+            70% {
+                transform: scale(0.9);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes flipInY {
+            from {
+                transform: perspective(400px) rotate3d(0, 1, 0, 90deg);
+                animation-timing-function: ease-in;
+                opacity: 0;
+            }
+
+            40% {
+                transform: perspective(400px) rotate3d(0, 1, 0, -20deg);
+                animation-timing-function: ease-in;
+            }
+
+            60% {
+                transform: perspective(400px) rotate3d(0, 1, 0, 10deg);
+                opacity: 1;
+            }
+
+            80% {
+                transform: perspective(400px) rotate3d(0, 1, 0, -5deg);
+            }
+
+            to {
+                transform: perspective(400px);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale3d(0.3, 0.3, 0.3);
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .animate-slideInRight {
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+
+        .animate-slideInLeft {
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+
+        .animate-shimmer {
+            animation: shimmer 2s infinite linear;
+            background: linear-gradient(to right, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+            background-size: 1000px 100%;
+        }
+
+        .animate-typing {
+            overflow: hidden;
+            border-right: 2px solid;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink 1s step-end infinite;
+        }
+
+        .animate-bounceIn {
+            animation: bounceIn 0.8s ease-out forwards;
+        }
+
+        .animate-flipInY {
+            animation: flipInY 1s ease-out forwards;
+            backface-visibility: visible !important;
+        }
+
+        .animate-zoomIn {
+            animation: zoomIn 0.8s ease-out forwards;
+        }
+
+        /* Parallax effect */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Unified background for all sections except leadership and footer */
+        .unified-bg {
+            background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(2, 245, 213, 0.6)),
+                url('img/mission1.png');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Section separators */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(41, 98, 255, 0.3), transparent);
+            margin: 0 auto;
+            width: 80%;
+            max-width: 800px;
+        }
+
+        .section-divider-thick {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #2962FF, #00BFA6, transparent);
+            margin: 0 auto;
+            width: 60%;
+            max-width: 600px;
+            border-radius: 3px;
+        }
+
+        /* Scroll progress indicator */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #2962FF, #00BFA6);
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+
+        /* Mobile menu styles */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Loading animation */
+        .loading-dots {
+            display: inline-block;
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+
+        .loading-dots div {
+            position: absolute;
+            top: 33px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #2962FF;
+            animation-timing-function: cubic-bezier(0, 1, 1, 0);
+        }
+
+        .loading-dots div:nth-child(1) {
+            left: 8px;
+            animation: loading-dots1 0.6s infinite;
+        }
+
+        .loading-dots div:nth-child(2) {
+            left: 8px;
+            animation: loading-dots2 0.6s infinite;
+        }
+
+        .loading-dots div:nth-child(3) {
+            left: 32px;
+            animation: loading-dots2 0.6s infinite;
+        }
+
+        .loading-dots div:nth-child(4) {
+            left: 56px;
+            animation: loading-dots3 0.6s infinite;
+        }
+
+        @keyframes loading-dots1 {
+            0% {
+                transform: scale(0);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes loading-dots3 {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(0);
+            }
+        }
+
+        @keyframes loading-dots2 {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(24px, 0);
+            }
+        }
+
+        /* Text gradient animation */
+        .text-gradient {
+            background: linear-gradient(90deg, #2962FF, #00BFA6, #2962FF);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: text-gradient 3s linear infinite;
+        }
+
+        @keyframes text-gradient {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Card hover effects */
+        .card-hover {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Leadership card specific animations */
+        .leader-card {
+            transition: all 0.5s ease;
+            transform-style: preserve-3d;
+        }
+
+        .leader-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Button ripple effect */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple:after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10, 10);
+            opacity: 0;
+            transition: transform .5s, opacity 1s;
+        }
+
+        .ripple:active:after {
+            transform: scale(0, 0);
+            opacity: .2;
+            transition: 0s;
+        }
+
+        /* Footer specific animations */
+        @keyframes slideInFromBottom {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slideInFromBottom {
+            animation: slideInFromBottom 0.8s ease-out forwards;
+        }
+
+        .footer-item {
+            transition: all 0.3s ease;
+        }
+
+        .footer-item:hover {
+            transform: translateY(-5px);
+            color: #2962FF;
+        }
+
+        .contact-icon {
+            transition: all 0.3s ease;
+        }
+
+        .contact-icon:hover {
+            transform: scale(1.2);
+            color: #00BFA6;
+        }
+
+        /* Leadership section background */
+        .leadership-bg {
+            background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)),
+                url('img/leaders.png');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Mission Vision Cards Animation */
+        .mission-vision-card {
+            transition: all 0.5s ease;
+            transform-style: preserve-3d;
+        }
+
+        .mission-vision-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Social media brand colors */
+        .social-twitter {
+            color: #000000;
+        }
+
+        .social-linkedin {
+            color: #0077B5;
+        }
+
+        .social-facebook {
+            color: #1877F2;
+        }
+
+        .social-instagram {
+            color: #E4405F;
+        }
+
+        /* Enhanced social icons with background on hover */
+        .social-icon {
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.2);
+        }
+
+        .social-twitter-bg:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .social-linkedin-bg:hover {
+            background-color: rgba(0, 119, 181, 0.1);
+        }
+
+        .social-facebook-bg:hover {
+            background-color: rgba(24, 119, 242, 0.1);
+        }
+
+        .social-instagram-bg:hover {
+            background-color: rgba(228, 64, 95, 0.1);
+        }
+
+        /* Pulse animation for the subscribe button */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .newsletter-button:hover {
+            animation: pulse 0.5s ease-in-out;
+        }
+
+        /* Staggered animation for footer items */
+        @keyframes staggerFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .footer-stagger-item {
+            opacity: 0;
+            animation: staggerFadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light font-display">
+    <!-- Scroll progress indicator -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Loading screen -->
+    <div id="loadingScreen" class="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center">
+        <div class="loading-dots">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <p class="mt-4 text-gray-700">Loading Medlynx...</p>
+    </div>
+
+    <!-- Back to top button -->
+    <button id="backToTop"
+        class="back-to-top fixed bottom-8 right-8 z-40 w-12 h-12 rounded-full bg-primary text-white shadow-lg flex items-center justify-center hover:bg-primary/90 transition-all duration-300">
+        <span class="material-symbols-outlined">arrow_upward</span>
+    </button>
+
+    <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <!-- 1) Navbar -->
+            <header class="sticky top-0 z-50 bg-background-light/80 backdrop-blur-sm" data-aos="fade-down">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center justify-between whitespace-nowrap border-b border-gray-200 h-16">
+                        <div class="flex items-center gap-4 text-black">
+                            <div class="text-primary">
+                                <img src="img/med_logo.png" alt="Medlynx Logo" class="w-36 h-36 object-contain" />
+                            </div>
+                        </div>
+                        <div class="hidden md:flex flex-1 justify-center items-center gap-8">
+                            <a href="#home"
+                                class="text-gray-700 text-sm font-medium leading-normal transition-all duration-300 ease-in-out hover:text-primary hover:underline hover:scale-105">
+                                Home
+                            </a>
+                            <a href="#about"
+                                class="text-gray-700 text-sm font-medium leading-normal transition-all duration-300 ease-in-out hover:text-primary hover:underline hover:scale-105">
+                                About Us
+                            </a>
+                            <a href="#mission-vision"
+                                class="text-gray-700 text-sm font-medium leading-normal transition-all duration-300 ease-in-out hover:text-primary hover:underline hover:scale-105">
+                                Mission & Vision
+                            </a>
+                            <a href="#quikpharma"
+                                class="text-gray-700 text-sm font-medium leading-normal transition-all duration-300 ease-in-out hover:text-primary hover:underline hover:scale-105">
+                                QuikPharma™
+                            </a>
+                            <a href="#leadership"
+                                class="text-gray-700 text-sm font-medium leading-normal transition-all duration-300 ease-in-out hover:text-primary hover:underline hover:scale-105">
+                                Leadership
+                            </a>
+                            <a href="#contact"
+                                class="text-gray-700 text-sm font-medium leading-normal transition-all duration-300 ease-in-out hover:text-primary hover:underline hover:scale-105">
+                                Contact Us
+                            </a>
+                        </div>
+                        <div class="flex items-center justify-end gap-4">
+                            <!-- Mobile menu button -->
+                            <button id="mobileMenuButton"
+                                class="md:hidden p-2 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors duration-300">
+                                <span class="material-symbols-outlined">menu</span>
+                            </button>
+
+                            <button class="hidden md:flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-6 
+                 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] ripple
+                 hover:bg-white hover:text-primary hover:border hover:border-primary 
+                 hover:scale-105 active:scale-95 transition-all duration-300 ease-in-out">
+                                <span class="truncate">Join Our Network</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Mobile menu -->
+            <div id="mobileMenu" class="mobile-menu fixed inset-y-0 right-0 z-50 w-64 bg-white shadow-xl p-6 md:hidden">
+                <div class="flex justify-between items-center mb-8">
+                    <div class="text-primary">
+                        <img src="img/med_logo.png" alt="Medlynx Logo" class="w-24 h-24 object-contain" />
+                    </div>
+                    <button id="closeMobileMenu" class="p-2 rounded-full bg-gray-200 text-gray-700">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+                <nav class="space-y-6">
+                    <a href="#home"
+                        class="block text-gray-700 text-lg font-medium hover:text-primary transition-colors duration-300">Home</a>
+                    <a href="#about"
+                        class="block text-gray-700 text-lg font-medium hover:text-primary transition-colors duration-300">About
+                        Us</a>
+                    <a href="#mission-vision"
+                        class="block text-gray-700 text-lg font-medium hover:text-primary transition-colors duration-300">Mission
+                        & Vision</a>
+                    <a href="#quikpharma"
+                        class="block text-gray-700 text-lg font-medium hover:text-primary transition-colors duration-300">QuikPharma™</a>
+                    <a href="#leadership"
+                        class="block text-gray-700 text-lg font-medium hover:text-primary transition-colors duration-300">Leadership</a>
+                    <a href="#contact"
+                        class="block text-gray-700 text-lg font-medium hover:text-primary transition-colors duration-300">Contact
+                        Us</a>
+                    <button class="w-full mt-8 flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-8 
+                 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] ripple
+                 hover:bg-white hover:text-primary hover:border hover:border-primary 
+                 hover:scale-105 active:scale-95 transition-all duration-300 ease-in-out">
+                        <span class="truncate">Join Our Network</span>
+                    </button>
+                </nav>
+            </div>
+
+            <main>
+                <!-- 2) Hero Section -->
+                <div id="home" class="relative bg-[url('img/banner1.jpg')] bg-cover bg-center">
+                    <div class="absolute inset-0 bg-black/30"></div>
+                    <div class="relative z-10">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 lg:py-40">
+                            <div class="flex min-h-[480px] flex-col gap-8 items-center justify-center text-center p-4">
+                                <h1
+                                    class="text-white text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tighter max-w-4xl animate-fadeInUp">
+                                    Digital Transformation of healthcare supply chain reimagined.
+                                </h1>
+                                <p class="text-white text-lg sm:text-xl font-normal leading-normal max-w-2xl animate-fadeInUp"
+                                    style="animation-delay: 0.2s">
+                                    Empowering chemists, distributors, manufacturers, hospitals, and consumers
+                                    through seamless,transparent, and efficient healthcare supply chain model.
+                                </p>
+                                <div class="flex flex-wrap gap-4 justify-center mt-4">
+                                    <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-8 
+                   bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] ripple
+                   hover:bg-white hover:text-primary hover:border hover:border-primary 
+                   hover:scale-105 active:scale-95 transition-all duration-300 ease-in-out" data-aos="zoom-in"
+                                        data-aos-delay="200">
+                                        <span class="truncate">Join Our Network</span>
+                                    </button>
+                                    <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-8 
+                   bg-secondary text-white text-base font-bold leading-normal tracking-[0.015em] ripple
+                   hover:bg-white hover:text-secondary hover:border hover:border-secondary 
+                   hover:scale-105 active:scale-95 transition-all duration-300 ease-in-out" data-aos="zoom-in"
+                                        data-aos-delay="300">
+                                        <span class="truncate">Learn More</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Divider -->
+                <div class="section-divider-thick"></div>
+
+                <!-- 3) About Section -->
+                <section id="about" class="py-20 unified-bg parallax">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center mb-16">
+                            <h2 class="text-black text-3xl font-bold leading-tight tracking-tighter" data-aos="fade-up">
+                                About Medlynx Solutions
+                            </h2>
+                            <p class="mt-6 text-black-700 text-lg max-w-4xl mx-auto text-justify" data-aos="fade-up"
+                                data-aos-delay="100">
+                                Medlynx Solutions Private Limited, headquartered in Palakkad, Kerala, is a
+                                technology-driven healthcare startup committed to redefining the medicine dispensing and
+                                distribution ecosystem in India.
+                                Incorporated on <strong>21st August 2020</strong> under the Companies Act 2013, Medlynx
+                                is recognized by <strong>Startup India</strong> and registered under
+                                <strong>MSME</strong> as a micro-enterprise.
+                            </p>
+                            <p class="mt-4 text-black-700 text-lg max-w-4xl mx-auto text-justify" data-aos="fade-up"
+                                data-aos-delay="150">
+                                We develop innovative online connectivity platforms that empower chemists, distributors,
+                                manufacturers, hospitals, and consumers — creating a seamless, transparent, and
+                                efficient healthcare supply chain.
+                                Our flagship product, <strong>QuikPharma™</strong>, exemplifies our commitment to
+                                digital transformation in the pharmaceutical industry.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                            <div class="card-hover flex flex-col items-center text-center p-8 rounded-xl bg-white/90 border border-gray-200"
+                                data-aos="fade-up" data-aos-delay="200">
+                                <div
+                                    class="flex items-center justify-center h-16 w-16 rounded-full bg-primary/10 text-primary mb-6 animate-float">
+                                    <span class="material-symbols-outlined !text-4xl">rocket_launch</span>
+                                </div>
+                                <h3 class="text-black text-xl font-bold leading-tight">Startup India Recognized</h3>
+                                <p class="text-gray-700 text-base font-normal leading-normal mt-2">
+                                    Officially recognized by DPIIT as an innovative healthcare startup driving digital
+                                    transformation.
+                                </p>
+                            </div>
+                            <div class="card-hover flex flex-col items-center text-center p-8 rounded-xl bg-white/90 border border-gray-200"
+                                data-aos="fade-up" data-aos-delay="300">
+                                <div class="flex items-center justify-center h-16 w-16 rounded-full bg-primary/10 text-primary mb-6 animate-float"
+                                    style="animation-delay: 0.5s">
+                                    <span class="material-symbols-outlined !text-4xl">business_center</span>
+                                </div>
+                                <h3 class="text-black text-xl font-bold leading-tight">MSME Registered</h3>
+                                <p class="text-gray-700 text-base font-normal leading-normal mt-2">
+                                    Registered as a micro-enterprise, reflecting our commitment to innovation and
+                                    entrepreneurship in India.
+                                </p>
+                            </div>
+                            <div class="card-hover flex flex-col items-center text-center p-8 rounded-xl bg-white/90 border border-gray-200"
+                                data-aos="fade-up" data-aos-delay="400">
+                                <div class="flex items-center justify-center h-16 w-16 rounded-full bg-primary/10 text-primary mb-6 animate-float"
+                                    style="animation-delay: 1s">
+                                    <span class="material-symbols-outlined !text-4xl">diversity_3</span>
+                                    <!-- <img src="img/holding-hands.png" alt="Stakeholder-Centric"
+                                        class="h-10 w-10 object-contain"> -->
+                                </div>
+                                <h3 class="text-black text-xl font-bold leading-tight">Stakeholder-Centric</h3>
+                                <p class="text-gray-700 text-base font-normal leading-normal mt-2">
+                                    Solutions designed for chemists, distributors, manufacturers, and consumers alike.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section Divider -->
+                <div class="section-divider"></div>
+
+                <!-- 4) Mission, Vision and Recognition Section -->
+                <section id="mission-vision" class="py-20 unified-bg parallax">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center mb-16">
+                            <h2 class="text-black text-3xl font-bold leading-tight tracking-tighter" data-aos="fade-up">
+                                Our Mission and Vision
+                            </h2>
+                            <p class="mt-4 text-black-700 text-lg max-w-3xl mx-auto" data-aos="fade-up"
+                                data-aos-delay="100">
+                                Healthcare transformation through innovative technology and stakeholder
+                                collaboration
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                            <!-- Mission Card -->
+                            <div class="mission-vision-card bg-white/90 p-8 rounded-xl shadow-lg border border-gray-100"
+                                data-aos="flipInY">
+                                <div class="flex items-center mb-6">
+                                    <div
+                                        class="flex items-center justify-center h-16 w-16 rounded-full bg-primary/10 text-primary mr-4 animate-pulse-icon">
+                                        <span class="material-symbols-outlined text-3xl">flag</span>
+                                    </div>
+                                    <h3 class="text-black text-2xl font-bold">Our Mission</h3>
+                                </div>
+                                <p class="text-gray-700 text-lg leading-relaxed">
+                                    To digitally transform the healthcare supply chain management by connecting all
+                                    stakeholders —
+                                    chemists, distributors, manufacturers, hospitals, and consumers - through
+                                    intelligent technology solutions
+                                    that improve efficiency, profitability, and accessibility.
+                                </p>
+                            </div>
+
+                            <!-- Vision Card -->
+                            <div class="mission-vision-card bg-white/90 p-8 rounded-xl shadow-lg border border-gray-100"
+                                data-aos="flipInY" data-aos-delay="200">
+                                <div class="flex items-center mb-6">
+                                    <div class="flex items-center justify-center h-16 w-16 rounded-full bg-secondary/10 text-secondary mr-4 animate-pulse-icon"
+                                        style="animation-delay: 1s">
+                                        <span class="material-symbols-outlined text-3xl">visibility</span>
+                                    </div>
+                                    <h3 class="text-black text-2xl font-bold">Our Vision</h3>
+                                </div>
+                                <!-- <p class="text-gray-700 text-lg mb-4">To create a fully connected, transparent, and
+                                    efficient healthcare network that:</p> -->
+                                <ul class="text-gray-700 space-y-3">
+                                    <li class="flex items-start animate-slideInRight" style="animation-delay: 0.2s">
+                                        <span
+                                            class="material-symbols-outlined text-primary mr-2 mt-1">check_circle</span>
+                                        Leverage technology and automation for smarter decision-making
+                                    </li>
+                                    <li class="flex items-start animate-slideInRight" style="animation-delay: 0.4s">
+                                        <span
+                                            class="material-symbols-outlined text-primary mr-2 mt-1">check_circle</span>
+                                        Reduces wastage and improves efficiency in healthcare supply chain
+                                    </li>
+                                    <li class="flex items-start animate-slideInRight" style="animation-delay: 0.6s">
+                                        <span
+                                            class="material-symbols-outlined text-primary mr-2 mt-1">check_circle</span>
+                                        Empower chemists, distributors and manufacturers with improved supply chain
+                                        visibility
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section Divider -->
+                <div class="section-divider"></div>
+
+                <!-- 5) QuikPharma Section -->
+                <section id="quikpharma" class="py-20 unified-bg parallax">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                            <div class="text-center lg:text-left" data-aos="fade-up">
+                                <h2 class="text-black text-3xl font-bold leading-tight tracking-tighter">
+                                    Introducing QuikPharma™: Your 24/7 Automated Pharmacy.
+                                </h2>
+                                <p class="mt-4 text-black text-lg text-justify" data-aos="fade-up" data-aos-delay="100">
+                                    QuikPharma™, the flagship product of Medlynx Solutions Private Limited, is a
+                                    revolutionary digital platform designed to bridge the long-standing gaps in India's
+                                    pharmaceutical supply chain.
+                                    It connects chemists, distributors, and consumers through a unified, intelligent,
+                                    and AI-enabled network — ensuring faster, smarter, and more transparent medicine
+                                    dispensing and distribution.
+                                    Built with real-world industry insights and cutting-edge technology, QuikPharma™
+                                    simplifies every stage of medicine movement — from order placement to delivery,
+                                    returns, and payments.
+                                </p>
+                                <p class="mt-4 text-black text-lg font-bold" data-aos="fade-up" data-aos-delay="100">
+                                    Key Pillars of the QuikPharma™ Platform:
+                                </p>
+                                <ul class="mt-8 space-y-4 text-left">
+                                    <li class="flex items-start" data-aos="slideInRight" data-aos-delay="200">
+                                        <div class="flex-shrink-0">
+                                            <span
+                                                class="material-symbols-outlined text-black animate-pulse-icon">check_circle</span>
+                                        </div>
+                                        <p class="ml-3 text-black">
+                                            <strong>🔗 Seamless connectivity between chemists, distributors, and
+                                                customers</strong>
+                                        </p>
+                                    </li>
+                                    <li class="flex items-start" data-aos="slideInRight" data-aos-delay="300">
+                                        <div class="flex-shrink-0">
+                                            <span
+                                                class="material-symbols-outlined text-black animate-pulse-icon">check_circle</span>
+                                        </div>
+                                        <p class="ml-3 text-black">
+                                            <strong>⚙️ AI-driven automation for faster order processing</strong>
+                                        </p>
+                                    </li>
+                                    <li class="flex items-start" data-aos="slideInRight" data-aos-delay="400">
+                                        <div class="flex-shrink-0">
+                                            <span
+                                                class="material-symbols-outlined text-black animate-pulse-icon">check_circle</span>
+                                        </div>
+                                        <p class="ml-3 text-black">
+                                            <strong>💰 Secure digital payment integration</strong>
+                                        </p>
+                                    </li>
+                                    <li class="flex items-start" data-aos="slideInRight" data-aos-delay="500">
+                                        <div class="flex-shrink-0">
+                                            <span
+                                                class="material-symbols-outlined text-black animate-pulse-icon">check_circle</span>
+                                        </div>
+                                        <p class="ml-3 text-black">
+                                            <strong>📦 Real-time order tracking and delivery visibility</strong>
+                                        </p>
+                                    </li>
+                                    <li class="flex items-start" data-aos="slideInRight" data-aos-delay="500">
+                                        <div class="flex-shrink-0">
+                                            <span
+                                                class="material-symbols-outlined text-black animate-pulse-icon">check_circle</span>
+                                        </div>
+                                        <p class="ml-3 text-black">
+                                            <strong>🔄 Efficient expiry, return, and credit note management</strong>
+                                        </p>
+                                    </li>
+                                    <li class="flex items-start" data-aos="slideInRight" data-aos-delay="500">
+                                        <div class="flex-shrink-0">
+                                            <span
+                                                class="material-symbols-outlined text-black animate-pulse-icon">check_circle</span>
+                                        </div>
+                                        <p class="ml-3 text-black">
+                                            <strong>📱 Easy-to-use mobile and web interface</strong>
+                                        </p>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div data-aos="zoom-in" data-aos-delay="300" class="animate-float">
+                                <img alt="QuikPharma automated dispensing machine in a modern setting"
+                                    class="shadow-2xl transition-transform duration-300 hover:scale-105"
+                                    src="img/qp.jpg" />
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section Divider -->
+                <div class="section-divider-thick"></div>
+
+                <!-- 6) Leadership Team Section -->
+                <section id="leadership" class="py-20 leadership-bg">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center mb-16">
+                            <h2 class="text-black text-3xl font-bold leading-tight tracking-tighter" data-aos="fade-up">
+                                Our Leadership Team
+                            </h2>
+                            <p class="mt-4 text-black-700 text-lg max-w-3xl mx-auto" data-aos="fade-up"
+                                data-aos-delay="100">
+                                Our leadership combines deep domain expertise in pharmaceuticals, healthcare
+                                distribution, and technology innovation, enabling Medlynx to deliver industry-leading
+                                solutions.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <!-- Mr. Rajeev Ankarath -->
+                            <div class="leader-card flex flex-col items-center text-center p-8 rounded-xl bg-white/95 backdrop-blur-sm border border-gray-200 shadow-lg"
+                                data-aos="flipInY" data-aos-delay="200">
+                                <div
+                                    class="flex items-center justify-center h-24 w-24 rounded-full bg-primary/10 text-primary mb-6 animate-bounceIn">
+                                    <span class="material-symbols-outlined text-4xl">person</span>
+                                </div>
+                                <h3 class="text-black text-xl font-bold">Mr. Rajeev Ankarath</h3>
+                                <p class="text-primary font-semibold mb-4">Director</p>
+                                <p class="text-gray-700 text-sm leading-relaxed">
+                                    A pharmaceutical professional with 35+ years of experience, Mr. Rajeev has extensive
+                                    expertise in product promotions, clinical projects, distributor management, and
+                                    establishing distribution networks. He has worked with companies such as Imperial
+                                    Chemical Industry (UK) and Baxter International Inc. (USA).
+                                </p>
+                            </div>
+
+                            <!-- Mr. Sabu P. N -->
+                            <div class="leader-card flex flex-col items-center text-center p-8 rounded-xl bg-white/95 backdrop-blur-sm border border-gray-200 shadow-lg"
+                                data-aos="flipInY" data-aos-delay="400">
+                                <div class="flex items-center justify-center h-24 w-24 rounded-full bg-primary/10 text-primary mb-6 animate-bounceIn"
+                                    style="animation-delay: 0.3s">
+                                    <span class="material-symbols-outlined text-4xl">person</span>
+                                </div>
+                                <h3 class="text-black text-xl font-bold">Mr. Sabu P. N</h3>
+                                <p class="text-primary font-semibold mb-4">Director</p>
+                                <p class="text-gray-700 text-sm leading-relaxed">
+                                    With over 20 years of experience in medical devices, diagnostic drugs, and
+                                    consumables, Mr. Sabu has successfully led sales, marketing, and distribution
+                                    networks across Kerala. He has represented international companies like Agfa Gevaert
+                                    (Belgium), Guerbet (France), and Biosensors International (Switzerland).
+                                </p>
+                            </div>
+
+                            <!-- Mr. Kiran Valsan -->
+                            <div class="leader-card flex flex-col items-center text-center p-8 rounded-xl bg-white/95 backdrop-blur-sm border border-gray-200 shadow-lg"
+                                data-aos="flipInY" data-aos-delay="600">
+                                <div class="flex items-center justify-center h-24 w-24 rounded-full bg-primary/10 text-primary mb-6 animate-bounceIn"
+                                    style="animation-delay: 0.6s">
+                                    <span class="material-symbols-outlined text-4xl">person</span>
+                                </div>
+                                <h3 class="text-black text-xl font-bold">Mr. Kiran Valsan</h3>
+                                <p class="text-primary font-semibold mb-4">Director</p>
+                                <p class="text-gray-700 text-sm leading-relaxed">
+                                    An IT professional and serial technology entrepreneur, Mr. Kiran brings expertise in
+                                    building scalable and sustainable digital platforms. He has over a decade of
+                                    experience in solution development, enterprise applications, and AI-driven software
+                                    platforms across multiple sectors including pharma, insurance, and manufacturing.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section Divider -->
+                <div class="section-divider-thick"></div>
+
+                <!-- 7) CTA Section -->
+                <section class="py-20 unified-bg parallax">
+                    <div class="max-w-4xl mx-auto text-center py-20 px-4 sm:px-6 lg:px-8">
+                        <h2 class="text-black text-3xl font-bold tracking-tighter" data-aos="fade-up">
+                            Join the Future of Pharmacy in India.
+                        </h2>
+                        <p class="mt-4 text-lg text-black/90" data-aos="fade-up" data-aos-delay="100">
+                            Be part of India's pharmaceutical digital revolution. Medlynx Solutions is not just building
+                            technology — we are creating a smarter, safer, and more connected healthcare ecosystem.
+                        </p>
+                        <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+                            <button
+                                class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-8 bg-white text-primary text-base font-bold leading-normal tracking-[0.015em] ripple hover:bg-primary hover:text-white hover:scale-105 active:scale-95 transition-transform duration-300"
+                                data-aos="zoom-in" data-aos-delay="200">
+                                <span class="truncate">Join Our Network</span>
+                            </button>
+                            <button
+                                class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-8 bg-transparent text-black border-2 border-white text-base font-bold leading-normal tracking-[0.015em] ripple hover:bg-white hover:text-primary hover:scale-105 active:scale-95 transition-transform duration-300"
+                                data-aos="zoom-in" data-aos-delay="300">
+                                <span class="truncate">Download Our Whitepaper</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Section Divider -->
+            <div class="section-divider-thick"></div>
+
+            <!-- 8) Footer -->
+            <footer id="contact" class="bg-white border-t border-gray-200 transition-colors duration-300">
+                <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+                        <!-- Company Info -->
+                        <div class="lg:col-span-2">
+                            <div class="flex items-center gap-4 mb-6 footer-stagger-item" style="animation-delay: 0.1s">
+                                <div class="text-primary">
+                                    <img src="img/med_logo.png" alt="Medlynx Logo" class="w-40 h-38 object-contain" />
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-base mb-6 max-w-md footer-stagger-item"
+                                style="animation-delay: 0.2s">
+                                Redefining medicine dispensing and distribution in India through innovative technology
+                                and automated solutions.
+                            </p>
+                            <div class="flex space-x-4">
+                                <a href="#" class="social-icon social-twitter social-twitter-bg">
+                                    <span class="sr-only">X (formerly Twitter)</span>
+                                    <svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                                    </svg>
+                                </a>
+                                <a href="#" class="social-icon social-linkedin social-linkedin-bg">
+                                    <span class="sr-only">LinkedIn</span>
+                                    <svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path clip-rule="evenodd" fill-rule="evenodd"
+                                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z">
+                                        </path>
+                                    </svg>
+                                </a>
+                                <a href="#" class="social-icon social-facebook social-facebook-bg">
+                                    <span class="sr-only">Facebook</span>
+                                    <svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path fill-rule="evenodd"
+                                            d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+                                            clip-rule="evenodd"></path>
+                                    </svg>
+                                </a>
+                                <!-- Instagram Icon -->
+                                <a href="#" class="social-icon social-instagram social-instagram-bg">
+                                    <span class="sr-only">Instagram</span>
+                                    <svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path fill-rule="evenodd"
+                                            d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"
+                                            clip-rule="evenodd"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Solutions -->
+                        <div>
+                            <h3 class="text-gray-900 text-lg font-semibold tracking-wider uppercase mb-6 footer-stagger-item"
+                                style="animation-delay: 0.3s">Solutions</h3>
+                            <ul class="space-y-4">
+                                <li class="footer-stagger-item" style="animation-delay: 0.4s"><a href="#quikpharma"
+                                        class="text-gray-600 hover:text-primary hover:underline transition-all duration-300 footer-item block">QuikPharma™</a>
+                                </li>
+                                <li class="footer-stagger-item" style="animation-delay: 0.5s"><a href="#"
+                                        class="text-gray-600 hover:text-primary hover:underline transition-all duration-300 footer-item block">Distribution
+                                        Network</a></li>
+                                <li class="footer-stagger-item" style="animation-delay: 0.6s"><a href="#"
+                                        class="text-gray-600 hover:text-primary hover:underline transition-all duration-300 footer-item block">Pharmacy
+                                        Logistics</a></li>
+                                <li class="footer-stagger-item" style="animation-delay: 0.7s"><a href="#"
+                                        class="text-gray-600 hover:text-primary hover:underline transition-all duration-300 footer-item block">Inventory
+                                        Management</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Company -->
+                        <div>
+                            <h3 class="text-gray-900 text-lg font-semibold tracking-wider uppercase mb-6 footer-stagger-item"
+                                style="animation-delay: 0.4s">Company</h3>
+                            <ul class="space-y-4">
+                                <li class="footer-stagger-item" style="animation-delay: 0.5s"><a href="#about"
+                                        class="text-gray-600 hover:text-primary hover:underline transition-all duration-300 footer-item block">About</a>
+                                </li>
+                                <li class="footer-stagger-item" style="animation-delay: 0.6s"><a href="#"
+                                        class="text-gray-600 hover:text-primary hover:underline transition-all duration-300 footer-item block">Careers</a>
+                                </li>
+                                <li class="footer-stagger-item" style="animation-delay: 0.7s"><a href="#"
+                                        class="text-gray-600 hover:text-primary hover:underline transition-all duration-300 footer-item block">Press</a>
+                                </li>
+                                <li class="footer-stagger-item" style="animation-delay: 0.8s"><a href="#"
+                                        class="text-gray-600 hover:text-primary hover:underline transition-all duration-300 footer-item block">Partners</a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Contact -->
+                        <div>
+                            <h3 class="text-gray-900 text-lg font-semibold tracking-wider uppercase mb-6 footer-stagger-item"
+                                style="animation-delay: 0.5s">Contact</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start footer-stagger-item" style="animation-delay: 0.6s">
+                                    <span
+                                        class="material-symbols-outlined text-primary mr-3 mt-1 contact-icon">location_on</span>
+                                    <p class="text-gray-600">
+                                        MedLynx Solutions Private Ltd<br>
+                                        7/382-1, Krishna Nagar,<br>
+                                        L.N. Puram, Palakkad,<br>
+                                        Kerala - 678 005
+                                    </p>
+                                </li>
+                                <li class="flex items-center footer-stagger-item" style="animation-delay: 0.7s">
+                                    <span class="material-symbols-outlined text-primary mr-3 contact-icon">call</span>
+                                    <a href="tel:+919447011626"
+                                        class="text-gray-600 hover:text-primary transition-colors duration-300">+91-9447011626</a>
+                                </li>
+                                <li class="flex items-center footer-stagger-item" style="animation-delay: 0.8s">
+                                    <span class="material-symbols-outlined text-primary mr-3 contact-icon">mail</span>
+                                    <a href="mailto:Info@medlynxsolutions.com"
+                                        class="text-gray-600 hover:text-primary transition-colors duration-300">Info@medlynxsolutions.com</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Newsletter Subscription -->
+                    <div class="mt-8 pt-8 border-t border-gray-200" data-aos="fade-up" data-aos-delay="500">
+                        <div class="flex flex-col md:flex-row justify-between items-center">
+                            <div class="mb-4 md:mb-0">
+                                <h3 class="text-gray-900 text-lg font-bold footer-stagger-item"
+                                    style="animation-delay: 0.6s">Stay Updated</h3>
+                                <p class="text-gray-600 mt-1 footer-stagger-item" style="animation-delay: 0.7s">
+                                    Subscribe to our newsletter for the latest updates</p>
+                            </div>
+                            <div class="flex w-full md:w-auto footer-stagger-item" style="animation-delay: 0.8s">
+                                <input type="email" placeholder="Your email address"
+                                    class="px-4 py-2 rounded-l-lg w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-primary bg-gray-100 text-gray-900">
+                                <button
+                                    class="bg-primary text-white px-4 py-2 rounded-r-lg font-semibold hover:bg-primary/90 transition-colors duration-300 newsletter-button">Subscribe</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-gray-200 text-center animate-slideInFromBottom">
+                        <p class="text-gray-600">© 2024 Medlynx Solutions Private Limited. All rights
+                            reserved.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // DOM Content Loaded
+        document.addEventListener('DOMContentLoaded', function () {
+            // Hide loading screen after page loads
+            setTimeout(function () {
+                document.getElementById('loadingScreen').style.opacity = '0';
+                setTimeout(function () {
+                    document.getElementById('loadingScreen').style.display = 'none';
+                }, 500);
+            }, 1500);
+
+            // Scroll progress indicator
+            window.addEventListener('scroll', function () {
+                const scrollProgress = document.getElementById('scrollProgress');
+                const scrollTop = document.documentElement.scrollTop;
+                const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrollPercent = (scrollTop / scrollHeight) * 100;
+                scrollProgress.style.width = scrollPercent + '%';
+            });
+
+            // Back to top button
+            const backToTop = document.getElementById('backToTop');
+            window.addEventListener('scroll', function () {
+                if (window.pageYOffset > 300) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            });
+
+            backToTop.addEventListener('click', function () {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Mobile menu functionality
+            const mobileMenuButton = document.getElementById('mobileMenuButton');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const closeMobileMenu = document.getElementById('closeMobileMenu');
+
+            mobileMenuButton.addEventListener('click', function () {
+                mobileMenu.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            });
+
+            closeMobileMenu.addEventListener('click', function () {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = 'auto';
+            });
+
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function (event) {
+                if (!mobileMenu.contains(event.target) && !mobileMenuButton.contains(event.target) && mobileMenu.classList.contains('open')) {
+                    mobileMenu.classList.remove('open');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+
+            // Add ripple effect to buttons
+            const buttons = document.querySelectorAll('.ripple');
+            buttons.forEach(button => {
+                button.addEventListener('click', function (e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+
+                    const ripple = document.createElement('span');
+                    ripple.classList.add('ripple-effect');
+                    ripple.style.left = `${x}px`;
+                    ripple.style.top = `${y}px`;
+
+                    this.appendChild(ripple);
+
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+
+            // Add typing animation to hero text
+            const heroText = document.querySelector('.hero-text');
+            if (heroText) {
+                heroText.classList.add('animate-typing');
+            }
+
+            // Add hover effect to cards
+            const cards = document.querySelectorAll('.card-hover');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function () {
+                    this.style.transform = 'translateY(-10px) rotateX(5deg)';
+                });
+
+                card.addEventListener('mouseleave', function () {
+                    this.style.transform = 'translateY(0) rotateX(0)';
+                });
+            });
+
+            // Add enhanced hover effect to leader cards
+            const leaderCards = document.querySelectorAll('.leader-card');
+            leaderCards.forEach(card => {
+                card.addEventListener('mouseenter', function () {
+                    this.style.transform = 'translateY(-15px) scale(1.03)';
+                });
+
+                card.addEventListener('mouseleave', function () {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Add hover effect to mission vision cards
+            const missionVisionCards = document.querySelectorAll('.mission-vision-card');
+            missionVisionCards.forEach(card => {
+                card.addEventListener('mouseenter', function () {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+
+                card.addEventListener('mouseleave', function () {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Footer animation on scroll
+            const footer = document.querySelector('footer');
+            const footerObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-slideInFromBottom');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            footerObserver.observe(footer);
+
+            // Enhanced footer animations
+            // Add staggered animation to footer items
+            const footerItems = document.querySelectorAll('.footer-stagger-item');
+            footerItems.forEach((item, index) => {
+                item.style.animationDelay = `${index * 0.1}s`;
+            });
+
+            // Add hover effect to newsletter input
+            const newsletterInput = document.querySelector('input[type="email"]');
+            if (newsletterInput) {
+                newsletterInput.addEventListener('focus', function () {
+                    this.parentElement.classList.add('ring-2', 'ring-primary');
+                });
+
+                newsletterInput.addEventListener('blur', function () {
+                    this.parentElement.classList.remove('ring-2', 'ring-primary');
+                });
+            }
+
+            // Add animation to copyright text
+            const copyright = document.querySelector('footer p:last-child');
+            if (copyright) {
+                copyright.addEventListener('mouseenter', function () {
+                    this.classList.add('text-gradient');
+                });
+
+                copyright.addEventListener('mouseleave', function () {
+                    this.classList.remove('text-gradient');
+                });
+            }
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // Close mobile menu if open
+                        mobileMenu.classList.remove('open');
+                        document.body.style.overflow = 'auto';
+
+                        // Scroll to target
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

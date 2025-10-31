@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medlynx - Healthcare Digital Revolution</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/style.css">
+    <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+/>
+
+</head>
+<body>
+
+    <!-- ABOUT -->
+<section id="about" class="about-section">
+  <div class="about-container">
+    <div class="about-grid">
+      <!-- LEFT COLUMN -->
+      <div class="about-text">
+        <h2 class="section-title">About Medlynx Solutions</h2>
+        <p class="section-subtitle">
+        Medlynx Solutions Private Limited, headquartered in Palakkad, Kerala, is a technology-driven healthcare startup committed to redefining the medicine dispensing and distribution ecosystem in India. Incorporated on 21st August 2020 under the Companies Act 2013, Medlynx is recognized by Startup India and registered under MSME as a micro-enterprise.
+        </p>
+        <p class="section-subtitle">
+       We develop innovative online connectivity platforms that empower chemists, distributors, manufacturers, hospitals, and consumers — creating a seamless, transparent, and efficient healthcare supply chain. Our flagship product, QuikPharma™, exemplifies our commitment to digital transformation in the pharmaceutical industry.        </p>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+<div class="about-cards">
+  <div class="card">
+    <div class="card-title">
+      <i class="fa-solid fa-rocket card-icon"></i>
+      <h3>Startup India Recognized</h3>
+    </div>
+    <p>
+      Officially recognized by DPIIT as an innovative healthcare startup
+      driving digital transformation in the pharmaceutical sector.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <i class="fa-solid fa-building card-icon"></i>
+      <h3>MSME Registered</h3>
+    </div>
+    <p>
+      Registered as a micro-enterprise, reflecting our commitment to
+      innovation and entrepreneurship in India's healthcare ecosystem.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <i class="fa-solid fa-users card-icon"></i>
+      <h3>Stakeholder-Centric</h3>
+    </div>
+    <p>
+      Solutions designed for chemists, distributors, manufacturers,
+      hospitals, and consumers with deep industry expertise.
+    </p>
+  </div>
+</div>
+
+    </div>
+  </div>
+</section>
+
+
+
+    <script>
+        // Smooth scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-animation, .card, .feature-card, .team-card').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Button interactions
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
